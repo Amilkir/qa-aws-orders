@@ -1,0 +1,19 @@
+{
+  "name": "qa-aws-orders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/local-server.ts",
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.17",
+    "typescript": "^7.1.2"
+  }
+}
