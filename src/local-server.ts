@@ -1,3 +1,4 @@
+import './local-env';
 import { createServer } from 'node:http';
 import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 import { handler } from './handler';

@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx src/local-server.ts",
+    "db:start": "docker compose up -d",
+    "db:stop": "docker compose down",
+    "start": "tsx src/create-table.ts && tsx src/local-server.ts",
     "test": "playwright test",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
@@ -15,5 +17,9 @@
     "@types/node": "^26.6.12",
     "tsx": "^4.23.17",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1198.0",
+    "@aws-sdk/lib-dynamodb": "^3.1198.0"
   }
 }
