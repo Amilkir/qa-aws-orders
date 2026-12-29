@@ -51,7 +51,7 @@ async function createOrder(
   if (typeof product !== 'string' || product.trim() === '') {
     return respond(400, { error: 'product es obligatorio' });
   }
-  if (typeof quantity !== 'number' || quantity <= 0) {
+  if (typeof quantity !== 'number' || quantity <= 0 || !Number.isInteger(quantity)) {
     return respond(400, { error: 'quantity debe ser un entero mayor que 0' });
   }
 
@@ -62,7 +62,7 @@ async function createOrder(
     status: 'PENDING',
     createdAt: new Date().toISOString(),
   };
-
+  
   await saveOrder(order);
   return respond(201, order);
 }
